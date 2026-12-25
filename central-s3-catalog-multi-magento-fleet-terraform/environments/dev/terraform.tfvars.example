@@ -1,0 +1,19 @@
+project         = "atelier-fleet"
+environment     = "dev"
+primary_region  = "us-west-2"
+replica_regions = ["us-east-1", "eu-west-1"]
+magento_image   = "123456789012.dkr.ecr.us-west-2.amazonaws.com/magento-nginx:latest"
+route53_zone_id = null
+stores = {
+  maison-aveline = {
+    name = "Maison Aveline"
+    domain = "maison-aveline.example.com"
+    store_code = "maison_aveline"
+    desired_count = 2
+    cpu = 1024
+    memory = 2048
+    db_instance_class = "db.t4g.medium"
+    cache_node_type = "cache.t4g.small"
+    theme = { primary="#17120F", secondary="#F4EEE6", accent="#B68A55", font="Cormorant Garamond", layout="editorial" }
+  }
+}
